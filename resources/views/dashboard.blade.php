@@ -9,19 +9,19 @@
     </head>
     <body class="bg-light">
 
-        <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <!-- Navbar (Menggunakan 'navbar' saja tanpa 'navbar-expand-*' agar selalu bertoggler) -->
+        <nav class="navbar navbar-dark bg-dark sticky-top">
             <div class="container-fluid px-4">
                 <!-- Brand / Judul Utama -->
                 <a class="navbar-brand fw-bold" href="{{ url('/dashboard') }}">WELDING MONITORING SYSTEM</a>
                 
-                <!-- Tombol Toggler untuk Tampilan HP / Layar Kecil -->
+                <!-- Tombol Toggler (Selalu Tampak) -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- Menu Navigation Links -->
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <!-- Menu Navigation Links (Selalu Terlipat Dalam Toggler) -->
+                <div class="collapse navbar-collapse mt-2" id="navbarNavDropdown">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
                             <a class="nav-link {{ Request::is('mesin*') ? 'active' : '' }}" href="{{ route('mesin.index') }}">

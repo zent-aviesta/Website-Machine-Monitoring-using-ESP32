@@ -8,23 +8,33 @@
 </head>
 <body class="bg-light">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <!-- Navbar (Menggunakan 'navbar' saja tanpa 'navbar-expand-*' agar selalu bertoggler) -->
+    <nav class="navbar navbar-dark bg-dark sticky-top">
         <div class="container-fluid px-4">
+            <!-- Brand / Judul Utama -->
             <a class="navbar-brand fw-bold" href="{{ url('/dashboard') }}">WELDING MONITORING SYSTEM</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            
+            <!-- Tombol Toggler (Selalu Tampak) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Menu Navigation Links (Selalu Terlipat Dalam Toggler) -->
+            <div class="collapse navbar-collapse mt-2" id="navbarNavDropdown">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('mesin.index') }}">List Mesin</a>
+                        <a class="nav-link {{ Request::is('mesin*') ? 'active' : '' }}" href="{{ route('mesin.index') }}">
+                            List Mesin
+                        </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('jadwal-maintenance.index') }}">List Jadwal Maintenance</a>
+                        <a class="nav-link {{ Request::is('jadwal-maintenance*') ? 'active' : '' }}" href="{{ route('jadwal-maintenance.index') }}">
+                            List Jadwal Maintenance
+                        </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('riwayat-maintenance.index') }}">List Riwayat Maintenance</a>
+                        <a class="nav-link {{ Request::is('riwayat-maintenance*') ? 'active' : '' }}" href="{{ route('riwayat-maintenance.index') }}">
+                            List Riwayat Maintenance
+                        </a>
                     </li>
                 </ul>
             </div>
