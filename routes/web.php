@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MesinController;
 use App\Http\Controllers\MasterMaintenanceController;
 use App\Http\Controllers\RiwayatMaintenanceController;
+use App\Http\Controllers\RiwayatJamKerjaController;
 
 // Redirect halaman utama ke Dashboard
 Route::get('/', function () {
@@ -31,3 +32,5 @@ Route::delete('/jadwal-maintenance/{id}', [MasterMaintenanceController::class, '
 Route::get('/riwayat-maintenance', [RiwayatMaintenanceController::class, 'index'])->name('riwayat-maintenance.index');
 Route::post('/riwayat-maintenance/complete/{id}', [RiwayatMaintenanceController::class, 'complete'])->name('riwayat-maintenance.complete');
 Route::delete('/riwayat-maintenance/{id}', [RiwayatMaintenanceController::class, 'destroy'])->name('riwayat-maintenance.destroy'); // <--- Route destroy riwayat disisipkan di sini
+
+Route::get('/riwayat-jam-kerja', [RiwayatJamKerjaController::class, 'index'])->name('riwayat-jam-kerja.index');

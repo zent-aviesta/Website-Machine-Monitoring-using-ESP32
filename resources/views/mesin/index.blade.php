@@ -36,6 +36,11 @@
                             List Riwayat Maintenance
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ Request::is('riwayat-jam-kerja*') ? 'active' : '' }}" href="{{ route('riwayat-jam-kerja.index') }}">
+                            Riwayat Jam Kerja Mesin
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
