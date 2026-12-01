@@ -8,39 +8,22 @@
 </head>
 <body class="bg-light">
 
-    <!-- Navbar (Menggunakan 'navbar' saja tanpa 'navbar-expand-*' agar selalu bertoggler) -->
+    <!-- Navbar -->
     <nav class="navbar navbar-dark bg-dark sticky-top">
         <div class="container-fluid px-4">
-            <!-- Brand / Judul Utama -->
-            <a class="navbar-brand fw-bold" href="{{ url('/dashboard') }}">WELDING MONITORING SYSTEM</a>
-            
-            <!-- Tombol Toggler (Selalu Tampak) -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="navbar-brand fw-bold" href="{{ url('/dashboard') }}">MONITORING SYSTEM</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <!-- Menu Navigation Links (Selalu Terlipat Dalam Toggler) -->
-            <div class="collapse navbar-collapse mt-2" id="navbarNavDropdown">
+            <div class="collapse navbar-collapse mt-2" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link {{ Request::is('mesin*') ? 'active' : '' }}" href="{{ route('mesin.index') }}">
-                            List Mesin
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ Request::is('jadwal-maintenance*') ? 'active' : '' }}" href="{{ route('jadwal-maintenance.index') }}">
-                            List Jadwal Maintenance
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ Request::is('riwayat-maintenance*') ? 'active' : '' }}" href="{{ route('riwayat-maintenance.index') }}">
-                            List Riwayat Maintenance
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ Request::is('riwayat-jam-kerja*') ? 'active' : '' }}" href="{{ route('riwayat-jam-kerja.index') }}">
-                            Riwayat Jam Kerja Mesin
-                        </a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Welding Monitoring System</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('mesin.index') }}">List Mesin</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{{ route('jadwal-maintenance.index') }}">List Jadwal Maintenance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('riwayat-maintenance.index') }}">List Riwayat Maintenance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('riwayat-jam-kerja.index') }}">Riwayat Jam Kerja Mesin</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('sdp.index') }}">Monitoring SDP</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('histori.gangguan') }}">Histori Gangguan</a></li>
                 </ul>
             </div>
         </div>

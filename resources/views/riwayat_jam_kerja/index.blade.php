@@ -29,24 +29,19 @@
     <!-- Navbar -->
     <nav class="navbar navbar-dark bg-dark sticky-top">
         <div class="container-fluid px-4">
-            <a class="navbar-brand fw-bold" href="{{ url('/dashboard') }}">WELDING MONITORING SYSTEM</a>
+            <a class="navbar-brand fw-bold" href="{{ url('/dashboard') }}">MONITORING SYSTEM</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse mt-2" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('mesin.index') }}">List Mesin</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('jadwal-maintenance.index') }}">List Jadwal Maintenance</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('riwayat-maintenance.index') }}">List Riwayat Maintenance</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('riwayat-jam-kerja.index') }}">Riwayat Jam Kerja Mesin</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Welding Monitoring System</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('mesin.index') }}">List Mesin</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('jadwal-maintenance.index') }}">List Jadwal Maintenance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('riwayat-maintenance.index') }}">List Riwayat Maintenance</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{{ route('riwayat-jam-kerja.index') }}">Riwayat Jam Kerja Mesin</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('sdp.index') }}">Monitoring SDP</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('histori.gangguan') }}">Histori Gangguan</a></li>
                 </ul>
             </div>
         </div>
