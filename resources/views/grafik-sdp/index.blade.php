@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grafik Trend 5 Menitan - SDP Monitoring</title>
+    <title>Grafik - SDP Monitoring</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -99,7 +99,7 @@
     <div class="container-fluid px-4 py-4">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
             <div>
-                <h4 class="fw-bold mb-1">Grafik Trend Parameter Kelistrikan SDP (Interval 5 Menit)</h4>
+                <h4 class="fw-bold mb-1">Grafik Parameter Kelistrikan SDP</h4>
                 <small class="text-secondary">3 bagan multi-garis (Fasa-Netral, Fasa-Fasa, Arus) + Frekuensi & Total Daya Aktif</small>
             </div>
             <span class="pill-badge">Titik Data Tampil: {{ count($histories) }}</span>
