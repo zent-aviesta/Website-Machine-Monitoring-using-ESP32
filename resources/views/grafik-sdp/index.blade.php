@@ -3,53 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grafik - SDP Monitoring</title>
+    <title>Grafik Trend 5 Menitan - SDP Monitoring</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body {
-            background-color: #0f0d1d;
+            background-color: #0e0b1f;
             color: #f3f2ff;
         }
         .navbar-dark {
-            background-color: #17142b !important;
+            background-color: #16122e !important;
             border-bottom: 1px solid rgba(255,255,255,0.08);
         }
         .filter-card {
-            background: linear-gradient(145deg, #1b1734, #141126);
+            background: linear-gradient(145deg, #1b1638, #130f29);
             border: 1px solid rgba(255,255,255,0.08);
             border-radius: 16px;
         }
         .chart-card {
-            background: radial-gradient(circle at top left, #241e47 0%, #16122b 65%);
-            border: 1px solid rgba(167, 139, 250, 0.16);
-            border-radius: 18px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(160deg, #211a46 0%, #14102b 75%);
+            border: 1px solid rgba(139, 92, 246, 0.22);
+            border-radius: 20px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
         }
         .chart-card .card-header {
             background: transparent;
             border-bottom: 1px solid rgba(255,255,255,0.07);
-            padding: 0.9rem 1.15rem;
+            padding: 1rem 1.25rem;
+        }
+        .legend-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        .legend-item {
+            font-size: 0.78rem;
+            color: #d8d4f8;
+            margin-left: 0.75rem;
         }
         .pill-badge {
             font-size: 0.72rem;
-            padding: 0.25rem 0.6rem;
+            padding: 0.25rem 0.65rem;
             border-radius: 999px;
             background: rgba(255,255,255,0.08);
             color: #d8d4f8;
         }
-        .chart-box {
+        .chart-box-lg {
+            position: relative;
+            height: 260px;
+            width: 100%;
+        }
+        .chart-box-sm {
             position: relative;
             height: 210px;
             width: 100%;
         }
         .form-select, .form-control {
-            background-color: #120f24;
+            background-color: #120e26;
             color: #f3f2ff;
             border-color: rgba(255,255,255,0.14);
         }
         .form-select:focus, .form-control:focus {
-            background-color: #120f24;
+            background-color: #120e26;
             color: #ffffff;
             border-color: #8b5cf6;
             box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25);
@@ -82,14 +99,14 @@
     <div class="container-fluid px-4 py-4">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
             <div>
-                <h4 class="fw-bold mb-1">Grafik Titik Parameter Kelistrikan SDP (Interval 5 Menit)</h4>
-                <small class="text-secondary">11 parameter terpisah: Tegangan L-N (3), Tegangan L-L (3), Arus 3 Fasa (3), Frekuensi (1), dan Total Daya Aktif (1)</small>
+                <h4 class="fw-bold mb-1">Grafik Trend Parameter Kelistrikan SDP (Interval 5 Menit)</h4>
+                <small class="text-secondary">3 bagan multi-garis (Fasa-Netral, Fasa-Fasa, Arus) + Frekuensi & Total Daya Aktif</small>
             </div>
             <span class="pill-badge">Titik Data Tampil: {{ count($histories) }}</span>
         </div>
 
         <!-- Panel Filter -->
-        <div class="card filter-card mb-3">
+        <div class="card filter-card mb-4">
             <div class="card-body">
                 <form method="GET" action="{{ route('grafik.sdp') }}" id="filterGrafikForm" class="row g-3 align-items-end">
                     <div class="col-md-3">
@@ -132,38 +149,95 @@
         </div>
 
         @php
-            $cards = [
-                // 1-3: Tegangan L-N
-                ['id' => 'chart_van', 'title' => 'Tegangan Fasa A - Netral (V_AN)', 'unit' => 'V', 'color' => '#22d3ee', 'series' => $series['voltage_an']],
-                ['id' => 'chart_vbn', 'title' => 'Tegangan Fasa B - Netral (V_BN)', 'unit' => 'V', 'color' => '#a78bfa', 'series' => $series['voltage_bn']],
-                ['id' => 'chart_vcn', 'title' => 'Tegangan Fasa C - Netral (V_CN)', 'unit' => 'V', 'color' => '#facc15', 'series' => $series['voltage_cn']],
+            $multiCards = [
+                [
+                    'id' => 'chart_ln',
+                    'title' => 'Tegangan Fasa - Netral (L-N)',
+                    'unit' => 'V',
+                    'lines' => [
+                        ['label' => 'V_AN', 'color' => '#22f3ee', 'data' => $series['voltage_an']],
+                        ['label' => 'V_BN', 'color' => '#7c5cff', 'data' => $series['voltage_bn']],
+                        ['label' => 'V_CN', 'color' => '#facc15', 'data' => $series['voltage_cn']],
+                    ],
+                ],
+                [
+                    'id' => 'chart_ll',
+                    'title' => 'Tegangan Fasa - Fasa (L-L)',
+                    'unit' => 'V',
+                    'lines' => [
+                        ['label' => 'V_AB', 'color' => '#22f3ee', 'data' => $series['voltage_ab']],
+                        ['label' => 'V_BC', 'color' => '#7c5cff', 'data' => $series['voltage_bc']],
+                        ['label' => 'V_CA', 'color' => '#facc15', 'data' => $series['voltage_ca']],
+                    ],
+                ],
+                [
+                    'id' => 'chart_arus',
+                    'title' => 'Arus Beban 3 Fasa',
+                    'unit' => 'A',
+                    'lines' => [
+                        ['label' => 'I_A', 'color' => '#22f3ee', 'data' => $series['current_a']],
+                        ['label' => 'I_B', 'color' => '#7c5cff', 'data' => $series['current_b']],
+                        ['label' => 'I_C', 'color' => '#facc15', 'data' => $series['current_c']],
+                    ],
+                ],
+            ];
 
-                // 4-6: Tegangan L-L
-                ['id' => 'chart_vab', 'title' => 'Tegangan Fasa A - B (V_AB)', 'unit' => 'V', 'color' => '#38bdf8', 'series' => $series['voltage_ab']],
-                ['id' => 'chart_vbc', 'title' => 'Tegangan Fasa B - C (V_BC)', 'unit' => 'V', 'color' => '#c084fc', 'series' => $series['voltage_bc']],
-                ['id' => 'chart_vca', 'title' => 'Tegangan Fasa C - A (V_CA)', 'unit' => 'V', 'color' => '#fbbf24', 'series' => $series['voltage_ca']],
-
-                // 7-9: Arus 3 Fasa
-                ['id' => 'chart_ia',  'title' => 'Arus Fasa A (I_A)', 'unit' => 'A', 'color' => '#34d399', 'series' => $series['current_a']],
-                ['id' => 'chart_ib',  'title' => 'Arus Fasa B (I_B)', 'unit' => 'A', 'color' => '#fb7185', 'series' => $series['current_b']],
-                ['id' => 'chart_ic',  'title' => 'Arus Fasa C (I_C)', 'unit' => 'A', 'color' => '#60a5fa', 'series' => $series['current_c']],
-
-                // 10-11: Frekuensi & Total Daya
-                ['id' => 'chart_freq',  'title' => 'Frekuensi Sistem', 'unit' => 'Hz', 'color' => '#2dd4bf', 'series' => $series['frequency']],
-                ['id' => 'chart_power', 'title' => 'Total Daya Aktif', 'unit' => 'W', 'color' => '#f472b6', 'series' => $series['active_power']],
+            $singleCards = [
+                [
+                    'id' => 'chart_freq',
+                    'title' => 'Frekuensi Sistem',
+                    'unit' => 'Hz',
+                    'lines' => [
+                        ['label' => 'Frequency', 'color' => '#22f3ee', 'data' => $series['frequency']],
+                    ],
+                ],
+                [
+                    'id' => 'chart_power',
+                    'title' => 'Total Daya Aktif',
+                    'unit' => 'W',
+                    'lines' => [
+                        ['label' => 'Active Power', 'color' => '#facc15', 'data' => $series['active_power']],
+                    ],
+                ],
             ];
         @endphp
 
-        <div class="row g-3">
-            @foreach($cards as $card)
-                <div class="col-12 col-md-6 col-xl-4">
+        <!-- 3 Kartu Grafik Multi-Garis (L-N, L-L, Arus) -->
+        <div class="row g-4 mb-4">
+            @foreach($multiCards as $card)
+                <div class="col-12 col-xl-4">
+                    <div class="card chart-card h-100">
+                        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span class="fw-semibold">{{ $card['title'] }} <span class="pill-badge ms-1">{{ $card['unit'] }}</span></span>
+                            <div class="d-flex flex-wrap align-items-center">
+                                @foreach($card['lines'] as $line)
+                                    <span class="legend-item">
+                                        <span class="legend-dot" style="background-color: {{ $line['color'] }};"></span>{{ $line['label'] }}
+                                    </span>
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box-lg">
+                                <canvas id="{{ $card['id'] }}"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <!-- 2 Kartu Grafik Pendukung (Frekuensi & Total Daya Aktif) -->
+        <div class="row g-4">
+            @foreach($singleCards as $card)
+                <div class="col-12 col-md-6">
                     <div class="card chart-card h-100">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <span class="fw-semibold small">{{ $card['title'] }}</span>
+                            <span class="fw-semibold">{{ $card['title'] }}</span>
                             <span class="pill-badge">{{ $card['unit'] }}</span>
                         </div>
                         <div class="card-body">
-                            <div class="chart-box">
+                            <div class="chart-box-sm">
                                 <canvas id="{{ $card['id'] }}"></canvas>
                             </div>
                         </div>
@@ -175,7 +249,7 @@
 
     <script>
         const labels = @json($labels);
-        const chartConfigs = @json($cards);
+        const allCards = @json(array_merge($multiCards, $singleCards));
 
         const verticalHoverGuide = {
             id: 'verticalHoverGuide',
@@ -184,9 +258,10 @@
                 if (!active || !active.length) return;
 
                 const { ctx, chartArea } = chart;
-                const x = active[0].element.x;
-                const y = active[0].element.y;
-                const color = chart.data.datasets[0].borderColor;
+                const firstActive = active[0];
+                const x = firstActive.element.x;
+                const y = firstActive.element.y;
+                const color = chart.data.datasets[firstActive.datasetIndex].borderColor;
 
                 ctx.save();
                 const grad = ctx.createLinearGradient(0, y, 0, chartArea.bottom);
@@ -194,42 +269,45 @@
                 grad.addColorStop(1, color + '00');
 
                 ctx.fillStyle = grad;
-                ctx.fillRect(x - 6, y, 12, chartArea.bottom - y);
+                ctx.fillRect(x - 7, y, 14, chartArea.bottom - y);
 
                 ctx.beginPath();
                 ctx.setLineDash([3, 3]);
                 ctx.moveTo(x, chartArea.top);
                 ctx.lineTo(x, chartArea.bottom);
-                ctx.strokeStyle = color + '88';
+                ctx.strokeStyle = color + '99';
                 ctx.lineWidth = 1;
                 ctx.stroke();
                 ctx.restore();
             }
         };
 
-        chartConfigs.forEach(cfg => {
+        allCards.forEach(cfg => {
             const ctx = document.getElementById(cfg.id).getContext('2d');
+
+            const datasets = cfg.lines.map(line => ({
+                label: line.label,
+                data: line.data,
+                borderColor: line.color,
+                backgroundColor: line.color,
+                borderWidth: 2.3,
+                tension: 0.42,
+                pointRadius: 4,
+                pointHoverRadius: 7,
+                pointBackgroundColor: '#14102b',
+                pointBorderColor: line.color,
+                pointBorderWidth: 2.5,
+                pointHoverBackgroundColor: '#fde047',
+                pointHoverBorderColor: line.color,
+                pointHoverBorderWidth: 3,
+                fill: false
+            }));
+
             new Chart(ctx, {
                 type: 'line',
                 data: {
                     labels: labels,
-                    datasets: [{
-                        label: `${cfg.title} (${cfg.unit})`,
-                        data: cfg.series,
-                        borderColor: cfg.color,
-                        backgroundColor: cfg.color + '22',
-                        borderWidth: 2.2,
-                        tension: 0.35,
-                        pointRadius: 4,
-                        pointHoverRadius: 7,
-                        pointBackgroundColor: '#16122b',
-                        pointBorderColor: cfg.color,
-                        pointBorderWidth: 2.5,
-                        pointHoverBackgroundColor: '#fde047',
-                        pointHoverBorderColor: cfg.color,
-                        pointHoverBorderWidth: 3,
-                        fill: false
-                    }]
+                    datasets: datasets
                 },
                 options: {
                     responsive: true,
@@ -243,14 +321,14 @@
                             display: false
                         },
                         tooltip: {
-                            backgroundColor: '#1e1938',
+                            backgroundColor: '#1c163b',
                             titleColor: '#e9e6ff',
                             bodyColor: '#ffffff',
-                            borderColor: cfg.color,
+                            borderColor: 'rgba(167, 139, 250, 0.4)',
                             borderWidth: 1,
                             callbacks: {
                                 label: function(context) {
-                                    return ` ${context.parsed.y} ${cfg.unit}`;
+                                    return ` ${context.dataset.label}: ${context.parsed.y} ${cfg.unit}`;
                                 }
                             }
                         }
@@ -261,9 +339,9 @@
                                 display: false
                             },
                             ticks: {
-                                color: '#9a94c7',
-                                maxTicksLimit: 6,
-                                font: { size: 10 }
+                                color: '#8f89be',
+                                maxTicksLimit: 7,
+                                font: { size: 11 }
                             }
                         },
                         y: {
@@ -271,8 +349,8 @@
                                 color: 'rgba(255, 255, 255, 0.06)'
                             },
                             ticks: {
-                                color: '#9a94c7',
-                                font: { size: 10 }
+                                color: '#8f89be',
+                                font: { size: 11 }
                             }
                         }
                     }
