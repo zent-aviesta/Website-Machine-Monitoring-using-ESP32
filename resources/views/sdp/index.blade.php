@@ -25,6 +25,7 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('riwayat-jam-kerja.index') }}">Riwayat Jam Kerja Mesin</a></li>
                     <li class="nav-item"><a class="nav-link active" href="{{ route('sdp.index') }}">Monitoring SDP</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('histori.gangguan') }}">Histori Gangguan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('grafik.sdp') }}">Grafik SDP</a></li>
                 </ul>
             </div>
         </div>
