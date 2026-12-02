@@ -8,6 +8,7 @@ use App\Http\Controllers\RiwayatMaintenanceController;
 use App\Http\Controllers\RiwayatJamKerjaController;
 use App\Http\Controllers\SdpMonitoringController;
 use App\Http\Controllers\HistoriGangguanController;
+use App\Http\Controllers\GrafikSdpController;
 
 // Redirect halaman utama ke Dashboard
 Route::get('/', function () {
@@ -40,3 +41,5 @@ Route::get('/riwayat-jam-kerja', [RiwayatJamKerjaController::class, 'index'])->n
 Route::get('/monitoring-sdp', [SdpMonitoringController::class, 'index'])->name('sdp.index');
 
 Route::get('/sdp/histori-gangguan', [HistoriGangguanController::class, 'index'])->name('histori.gangguan');
+
+Route::get('/grafik-sdp', [GrafikSdpController::class, 'index'])->name('grafik.sdp');
