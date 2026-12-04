@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\HistoriGangguan;
 use App\Models\LogSdp;
+use App\Models\SdpHistory;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -14,7 +15,7 @@ class SdpApiController extends Controller
     {
         $kodeDevice = $request->kode_device ?? 'SDP_PD3ST3';
 
-        // 1. Bagian ini biarkan tetap sama seperti punyamu
+        // 1. Bagian ini dibiarkan tetap sama seperti punyamu
         LogSdp::updateOrCreate(
             ['kode_device' => $kodeDevice], // Kunci pencarian unik
             [
@@ -32,15 +33,63 @@ class SdpApiController extends Controller
                 'frequency'    => $request->frequency,
                 'kwh_total'    => $request->kwh_total,
             ]
-        );
+        ); //
 
-        // 2. Ambil nilai dari $request untuk evaluasi gangguan (bagian baru)
+        $now = Carbon::now();
+
+        // 2. Pencatatan terpisah ke sdp_histories (interval >= 5 menit)
+        $recorded5m = $this->catatRiwayatLimaMenit($request, $kodeDevice, $now);
+
+        // 3. Evaluasi gangguan (bagian asli tetap dipertahankan)
+        $this->evaluasiGangguan($request, $now);
+
+        return response()->json([
+            'status'       => 'success',
+            'message'      => 'Data 3-phase SDP berhasil diperbarui (single row)',
+            'recorded_5m'  => $recorded5m,
+        ], 200);
+    }
+
+    private function catatRiwayatLimaMenit(Request $request, string $kodeDevice, Carbon $now): bool
+    {
+        $lastHistory = SdpHistory::where('kode_device', $kodeDevice)
+            ->latest('recorded_at')
+            ->first();
+
+        $sudahLimaMenit = !$lastHistory || abs(Carbon::parse($lastHistory->recorded_at)->diffInMinutes($now)) >= 5;
+
+        if (!$sudahLimaMenit) {
+            return false;
+        }
+
+        SdpHistory::create([
+            'kode_device'  => $kodeDevice,
+            'voltage_an'   => (float) ($request->voltage_an ?? 0),
+            'voltage_bn'   => (float) ($request->voltage_bn ?? 0),
+            'voltage_cn'   => (float) ($request->voltage_cn ?? 0),
+            'voltage_ab'   => (float) ($request->voltage_ab ?? 0),
+            'voltage_bc'   => (float) ($request->voltage_bc ?? 0),
+            'voltage_ca'   => (float) ($request->voltage_ca ?? 0),
+            'current_a'    => (float) ($request->current_a ?? 0),
+            'current_b'    => (float) ($request->current_b ?? 0),
+            'current_c'    => (float) ($request->current_c ?? 0),
+            'active_power' => (float) ($request->active_power ?? 0),
+            'power_factor' => (float) ($request->power_factor ?? 0),
+            'frequency'    => (float) ($request->frequency ?? 0),
+            'kwh_total'    => (float) ($request->kwh_total ?? 0),
+            'recorded_at'  => $now,
+        ]);
+
+        return true;
+    }
+
+    private function evaluasiGangguan(Request $request, Carbon $now): void
+    {
+        // Ambil nilai dari $request untuk evaluasi gangguan
         $vAb  = (float) ($request->voltage_ab ?? 0);
         $vBc  = (float) ($request->voltage_bc ?? 0);
         $vCa  = (float) ($request->voltage_ca ?? 0);
         $freq = (float) ($request->frequency ?? 0);
-
-        $now = Carbon::now();
 
         $kondisiGangguan = [
             'Overvoltage'  => ($vAb > 418 || $vBc > 418 || $vCa > 418),
@@ -74,11 +123,6 @@ class SdpApiController extends Controller
                     ]);
                 }
             }
-        }
-
-        return response()->json([
-            'status'  => 'success',
-            'message' => 'Data 3-phase SDP berhasil diperbarui (single row)'
-        ], 200);
+        } //
     }
 }
